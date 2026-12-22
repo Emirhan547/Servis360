@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Servis360.Business/Servis360.Business.csproj" />
+  <Project Path="Servis360.DataAccess/Servis360.DataAccess.csproj" />
+  <Project Path="Servis360.Entity/Servis360.Entity.csproj" />
+  <Project Path="Servis360.WebAPI/Servis360.WebAPI.csproj" />
+</Solution>

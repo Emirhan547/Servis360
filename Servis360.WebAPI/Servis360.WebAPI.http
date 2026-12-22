@@ -1,0 +1,6 @@
+@Servis360.WebAPI_HostAddress = http://localhost:5042
+
+GET {{Servis360.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
