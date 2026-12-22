@@ -1,6 +1,4 @@
-﻿
-
-namespace Servis360.Entity.Entities.Common;
+﻿namespace Servis360.Entity.Entities.Common;
 
 public abstract class BaseEntity
 {
