@@ -1,7 +1,7 @@
 ﻿using Servis360.Business.Dtos.OrganizationDtos;
 using Servis360.Business.Results;
 
-namespace Servis360.Business.Services;
+namespace Servis360.Business.Services.OrganizationServices;
 
 public interface IOrganizationService
 {

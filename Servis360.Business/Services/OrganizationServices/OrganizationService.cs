@@ -4,7 +4,7 @@ using Servis360.Business.Results;
 using Servis360.DataAccess.Context;
 using Servis360.Entity.Entities;
 
-namespace Servis360.Business.Services;
+namespace Servis360.Business.Services.OrganizationServices;
 
 public sealed class OrganizationService(AppDbContext context): IOrganizationService
 {
