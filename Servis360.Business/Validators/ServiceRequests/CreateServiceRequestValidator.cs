@@ -9,7 +9,7 @@ public sealed class CreateServiceRequestValidator
     public CreateServiceRequestValidator()
     {
         RuleFor(x => x.Title).NotEmpty().WithMessage("Servis talebi başlığı zorunludur.").MaximumLength(150).WithMessage("Başlık en fazla 150 karakter olabilir.");
-        RuleFor(x => x.Description).NotEmpty().WithMessage("Servis talebi açıklaması zorunludur.").MaximumLength(3000.WithMessage("Açıklama en fazla 3000 karakter olabilir.");
+        RuleFor(x => x.Description).NotEmpty().WithMessage("Servis talebi açıklaması zorunludur.").MaximumLength(3000).WithMessage("Açıklama en fazla 3000 karakter olabilir.");
         RuleFor(x => x.Priority).IsInEnum().WithMessage("Geçerli bir öncelik seviyesi seçiniz.");
         RuleFor(x => x.ServiceAddress).MaximumLength(500);
         RuleFor(x => x.City).MaximumLength(100);

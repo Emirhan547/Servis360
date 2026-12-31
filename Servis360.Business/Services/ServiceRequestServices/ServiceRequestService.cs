@@ -155,4 +155,88 @@ public sealed class ServiceRequestService(AppDbContext context): IServiceRequest
             x.ServiceCategory.Name,
             x.CreatedAt));
     }
+    public async Task<Result<ResultServiceRequestDto>> ChangeStatusAsync(
+    Guid organizationId,
+    Guid serviceRequestId,
+    ChangeServiceRequestStatusDto dto,
+    CancellationToken cancellationToken = default)
+    {
+        var serviceRequest = await context.ServiceRequests
+            .FirstOrDefaultAsync(
+                x => x.Id == serviceRequestId &&
+                     x.OrganizationId == organizationId,
+                cancellationToken);
+
+        if (serviceRequest is null)
+            return Result<ResultServiceRequestDto>.NotFound(
+                "Servis talebi bulunamadı.");
+
+        var previousStatus = serviceRequest.Status;
+
+        if (previousStatus == dto.NewStatus)
+            return Result<ResultServiceRequestDto>.Conflict(
+                "Servis talebi zaten bu durumda.");
+
+        if (!CanTransition(previousStatus, dto.NewStatus))
+            return Result<ResultServiceRequestDto>.Conflict(
+                $"{previousStatus} durumundan {dto.NewStatus} durumuna geçiş yapılamaz.");
+
+        serviceRequest.Status = dto.NewStatus;
+
+        var statusHistory = new ServiceStatusHistory
+        {
+            ServiceRequestId = serviceRequest.Id,
+            PreviousStatus = previousStatus,
+            NewStatus = dto.NewStatus,
+            Note = dto.Note
+        };
+
+        await context.ServiceStatusHistories.AddAsync(
+            statusHistory, cancellationToken);
+
+        await context.SaveChangesAsync(cancellationToken);
+
+        var updatedServiceRequest = await ProjectToDto(
+                context.ServiceRequests
+                    .AsNoTracking()
+                    .Where(x =>
+                        x.Id == serviceRequestId &&
+                        x.OrganizationId == organizationId))
+            .FirstAsync(cancellationToken);
+
+        return Result<ResultServiceRequestDto>.Success(
+            updatedServiceRequest);
+    }
+    private static bool CanTransition(
+    ServiceRequestStatus currentStatus,
+    ServiceRequestStatus newStatus)
+    {
+        return currentStatus switch
+        {
+            ServiceRequestStatus.Pending =>
+                newStatus is ServiceRequestStatus.Assigned
+                    or ServiceRequestStatus.Cancelled,
+
+            ServiceRequestStatus.Assigned =>
+                newStatus is ServiceRequestStatus.InProgress
+                    or ServiceRequestStatus.Cancelled,
+
+            ServiceRequestStatus.InProgress =>
+                newStatus is ServiceRequestStatus.WaitingForCustomer
+                    or ServiceRequestStatus.WaitingForParts
+                    or ServiceRequestStatus.Completed
+                    or ServiceRequestStatus.Cancelled,
+
+            ServiceRequestStatus.WaitingForCustomer =>
+                newStatus is ServiceRequestStatus.InProgress
+                    or ServiceRequestStatus.Cancelled,
+
+            ServiceRequestStatus.WaitingForParts =>
+                newStatus is ServiceRequestStatus.InProgress
+                    or ServiceRequestStatus.Cancelled,
+
+            _ => false
+        };
+    }
+
 }

@@ -1,6 +1,4 @@
-﻿
-
-namespace Servis360.Business.Results;
+﻿namespace Servis360.Business.Results;
 
 public enum ResultFailureType
 {

@@ -35,6 +35,14 @@ public static class ServiceRequestEndpoints
             .WithName("DeleteServiceRequest")
             .WithSummary("Servis talebini siler.");
 
+        group.MapPatch("/{serviceRequestId:guid}/status", ChangeStatusAsync)
+    .AddValidationFilter<ChangeServiceRequestStatusDto>()
+    .WithName("ChangeServiceRequestStatus")
+    .WithSummary("Servis talebinin durumunu değiştirir.")
+    .Produces<ResultServiceRequestDto>(200)
+    .Produces(400)
+    .ProducesProblem(404)
+    .ProducesProblem(409);
         return app;
     }
 
@@ -104,5 +112,20 @@ public static class ServiceRequestEndpoints
             return result.ToHttpResult();
 
         return Results.NoContent();
+    }
+    private static async Task<IResult> ChangeStatusAsync(
+    Guid organizationId,
+    Guid serviceRequestId,
+    ChangeServiceRequestStatusDto request,
+    IServiceRequestService service,
+    CancellationToken cancellationToken)
+    {
+        var result = await service.ChangeStatusAsync(
+            organizationId,
+            serviceRequestId,
+            request,
+            cancellationToken);
+
+        return result.ToHttpResult();
     }
 }

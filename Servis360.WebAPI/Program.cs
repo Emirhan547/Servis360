@@ -33,5 +33,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapOrganizationEndpoints();
 app.MapCustomerEndpoints();
+app.MapServiceAssignmentEndpoints();
 app.MapServiceRequestEndpoints();
+app.MapAppointmentEndpoints();
 app.Run();
