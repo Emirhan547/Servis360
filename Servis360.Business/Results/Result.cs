@@ -34,4 +34,9 @@ public sealed class Result<T>
         ArgumentException.ThrowIfNullOrWhiteSpace(errorMessage);
         return new Result<T>(default, failureType, errorMessage);
     }
+    public static Result<T> Unauthorized(string errorMessage)
+    => CreateFailure(ResultFailureType.Unauthorized, errorMessage);
+
+    public static Result<T> Forbidden(string errorMessage)
+        => CreateFailure(ResultFailureType.Forbidden, errorMessage);
 }

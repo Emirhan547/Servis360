@@ -11,9 +11,34 @@ public static class ResultHttpExtensions
 
         return result.FailureType switch
         {
-            ResultFailureType.NotFound => Results.Problem(title: "Kayıt bulunamadı.",detail: result.ErrorMessage,statusCode: StatusCodes.Status404NotFound),
-            ResultFailureType.Conflict => Results.Problem(title: "İşlem çakışması.",detail: result.ErrorMessage,statusCode: StatusCodes.Status409Conflict),
-            _ => Results.Problem(title: "İşlem gerçekleştirilemedi.",detail: result.ErrorMessage,statusCode: StatusCodes.Status400BadRequest)
+            ResultFailureType.NotFound =>
+                Results.Problem(
+                    title: "Kayıt bulunamadı.",
+                    detail: result.ErrorMessage,
+                    statusCode: StatusCodes.Status404NotFound),
+
+            ResultFailureType.Conflict =>
+                Results.Problem(
+                    title: "İşlem çakışması.",
+                    detail: result.ErrorMessage,
+                    statusCode: StatusCodes.Status409Conflict),
+
+            ResultFailureType.Unauthorized =>
+                Results.Problem(
+                    title: "Kimlik doğrulama gerekli.",
+                    detail: result.ErrorMessage,
+                    statusCode: StatusCodes.Status401Unauthorized),
+
+            ResultFailureType.Forbidden =>
+                Results.Problem(
+                    title: "Erişim reddedildi.",
+                    detail: result.ErrorMessage,
+                    statusCode: StatusCodes.Status403Forbidden),
+
+            _ => Results.Problem(
+                title: "İşlem gerçekleştirilemedi.",
+                detail: result.ErrorMessage,
+                statusCode: StatusCodes.Status400BadRequest)
         };
     }
 }

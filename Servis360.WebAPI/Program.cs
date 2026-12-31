@@ -36,4 +36,7 @@ app.MapCustomerEndpoints();
 app.MapServiceAssignmentEndpoints();
 app.MapServiceRequestEndpoints();
 app.MapAppointmentEndpoints();
+app.MapServiceCommentEndpoints();
+app.MapServiceAttachmentEndpoints();
+app.MapTechnicianProfileEndpoints();
 app.Run();

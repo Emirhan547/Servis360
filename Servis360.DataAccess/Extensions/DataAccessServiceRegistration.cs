@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Servis360.DataAccess.Context;
 using Servis360.DataAccess.Interceptors;
+using Servis360.DataAccess.Storage;
 using Servis360.Entity.Entities;
 
 namespace Servis360.DataAccess.Extensions;
@@ -47,7 +48,7 @@ public static class DataAccessServiceRegistration
         .AddEntityFrameworkStores<AppDbContext>()
         .AddSignInManager()
         .AddDefaultTokenProviders();
-
+        services.AddSingleton<IFileStorageService, LocalFileStorageService>();
         return services;
     }
 }
